@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SL Iscanor — Ultra Premium Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Particles (tsparticles) -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js" defer></script>
+
+  <!-- GSAP for advanced animations (optional but loaded) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Simple icon for Discord button -->
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg">
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="page-loader" aria-hidden="false">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Loading Script Lab</div>
+  </div>
+
+  <!-- VIDEO BACKGROUND (LIVE WALLPAPER) -->
+  <div id="video-wrap" class="bg-enabled" aria-hidden="false">
+    <video id="bg-video" autoplay muted loop playsinline>
+      <!-- Default hosted video; replace src with your own if needed -->
+      <source src="https://cdn.coverr.co/videos/coverr-night-drive-6233/1080p.mp4" type="video/mp4">
+      <!-- Fallback image (for low-end devices) -->
+    </video>
+
+    <!-- overlay gradient for contrast -->
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- PARTICLES CANVAS -->
+  <div id="tsparticles" class="particles-canvas" aria-hidden="true"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- TOP NAV / HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <!-- Profile -->
+      <div class="profile" id="profile">
+        <img class="profile-img" src="https://i.postimg.cc/PrT1KNQB/download-(3).jpg" alt="SL Iscanor" profile picture" loading="lazy">
+        <div class="profile-meta">
+          <div class="profile-name">SL Iscanor</div>
+          <div class="profile-role">Web Developer — Bots Devlopper - Ai Devlopper</div>
+        </div>
+      </div>
+
+      <!-- right controls -->
+      <div class="controls">
+        <button id="toggle-bg" class="icon-btn" title="Toggle Live Wallpaper" aria-pressed="true">BG</button>
+
+        <a id="discord-btn" class="discord-btn" href="https://discord.gg/GNtCFVYN8Q" target="_blank" rel="noopener noreferrer" aria-label="Join Discord">
+          <!-- simple discord icon SVG -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5A18 18 0 0 0 16.8 4c-.3.5-.6 1-1 1.5-2.7-.4-5.4-.4-8.1 0-.4-.6-.7-1-1-1.5A18 18 0 0 0 4 6.5C2 9.6 2 12.7 2 12.7s1.6 5.4 7.6 7.9c.6-.5 1.1-.9 1.6-1.4-2.2-.7-3-1.8-3-1.8s.3-.2.8-.5c1.6.5 3.2.8 4.8.8 1.6 0 3.1-.2 4.6-.7.6.3 1 .5 1 .5s-.8 1-3 1.7c.5.6 1 1.1 1.6 1.6C20.4 18.1 22 12.7 22 12.7S22 9.6 20 6.5z" fill="#5865F2"/></svg>
+          <span>Discord</span>
+        </a>
+
+        <button id="theme-toggle" class="icon-btn" aria-pressed="false" title="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main" role="main">
+
+    <!-- HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            Engineering elite digital experiences
+            <span class="hero-sub">with precision, power, and uncompromising excellence.</span>
+          </h1>
+
+          <div class="typewriter" aria-live="polite" aria-atomic="true">
+            <span id="typewriter-text"></span>
+          </div>
+
+          <p class="hero-desc">
+            I build more than websites — I craft dominant, high-performance digital systems engineered for speed, security, and flawless execution.
+            Every project is designed with intention, built with mastery, and delivered with the highest standards of the modern web.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="#projects">Explore Projects    <P2>Soon...</P2></a>
+            <a class="btn ghost" id="contact-mail" href="mailto:contact@userxn.com">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- profile card / quick stats -->
+          <div class="card profile-card" aria-hidden="false">
+            <img class="card-avatar" src="https://i.postimg.cc/PrT1KNQB/download-(3).jpg" alt="Error ">
+            <div class="card-info">
+              <div class="card-name">SL Iscanor</div>
+              <div class="card-tag">Precison · Power · Performance</div>
+              <div class="card-stats">
+                <div><strong>14</strong><span>Years (learning)</span></div>
+                <div><strong>95%</strong><span>Performance</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- skill quickbars -->
+          <div class="mini-skills">
+            <div class="mini-skill"><label>HTML</label><div class="bar"><span style="width:95%"></span></div></div>
+            <div class="mini-skill"><label>CSS</label><div class="bar"><span style="width:92%"></span></div></div>
+            <div class="mini-skill"><label>JS</label><div class="bar"><span style="width:88%"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <p class="lead">
+          I’m a high-level Web Developer specializing in creating superior digital products that command attention and deliver results.
+          My work fuses advanced technical architecture with refined visual design, producing experiences that are fast, clean, and undeniably professional.
+        </p>
+        <p>
+          I don’t just code—I construct digital foundations built for long-term impact.
+          Precision, performance, and creativity define every line of my work.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS (DETAILED) -->
+    <section id="skills" class="section dark-section">
+      <div class="container">
+        <h2>Skills</h2>
+
+        <div class="skills-grid">
+          <!-- Skill template -->
+          <div class="skill-card" data-level="95">
+            <div class="skill-head"><h3>HTML</h3><span class="percent">95%</span></div>
+            <div class="skill-bar"><div class="fill" style="width:0"></div></div>
+            <p class="skill-desc">Semantic markup, accessibility, SEO-friendly structure.</p>
+          </div>
+
+          <div class="skill-card" data-level="92">
+            <div class="skill-head"><h3>CSS</h3><span class="percent">92%</span></div>
+            <div class="skill-bar"><div class="fill" style="width:0"></div></div>
+            <p class="skill-desc">Responsive systems, Tailwind / BEM, animations & layout mastery.</p>
+          </div>
+
+          <div class="skill-card" data-level="88">
+            <div class="skill-head"><h3>JavaScript</h3><span class="percent">88%</span></div>
+            <div class="skill-bar"><div class="fill" style="width:0"></div></div>
+            <p class="skill-desc">Vanilla JS, frameworks (React/Vue), performance optimizations.</p>
+          </div>
+
+          <div class="skill-card" data-level="93">
+            <div class="skill-head"><h3>Web Development</h3><span class="percent">93%</span></div>
+            <div class="skill-bar"><div class="fill" style="width:0"></div></div>
+            <p class="skill-desc">Architecture, CI/CD, performance, security & scalability.</p>
+          </div>
+
+          <div class="skill-card" data-level="85">
+            <div class="skill-head"><h3>UI / UX</h3><span class="percent">85%</span></div>
+            <div class="skill-bar"><div class="fill" style="width:0"></div></div>
+            <p class="skill-desc">User flows, wireframes, accessibility-first design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section id="services" class="section dark-section">
+      <div class="container">
+        <h2>Services</h2>
+        <div class="services-grid">
+          <div class="service">
+            <h3>Web Development</h3>
+            <p>High-authority websites engineered for speed, security, and long-term scalability.</p>
+          </div>
+          <div class="service">
+            <h3>Creating Discord bots</h3>
+            <p>Create high-quality, customized Discord bots tailored to your specifications.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h2>Ready to Elevate Your Digital Presence?</h2>
+          <p>Let's create something powerful, polished, and engineered for real impact.</p>
+          <a class="btn primary" href="mailto:service.sl.iscanor@gmail.com">Email Me</a>
+        </div>
+
+        <form class="contact-form" action="mailto:service.sl.iscanor@gmail.com" method="post" enctype="text/plain">
+          <label>
+            <span>Name</span>
+            <input name="name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn ghost">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>Elite Craftsmanship. Modern Engineering. By <strong>SL Iscanor</strong>.</div>
+
+    </div>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div id="project-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-inner">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-media"></div>
+      <div class="modal-content">
+        <h3 class="modal-title"></h3>
+        <p class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>
